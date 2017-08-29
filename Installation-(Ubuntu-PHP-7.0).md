@@ -10,7 +10,7 @@ sudo apt-get install php7.0-intl
 ### php-rar
 If you don't have the php-dev package install it for phpize
 ```
-sudo apt-get install php-dev
+sudo apt-get install php7.0-dev
 ```
 Clone, make, and install the php-rar module. (You can also download from https://pecl.php.net/package/rar)
 ```
