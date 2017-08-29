@@ -3,7 +3,7 @@ If you don't have the php-dev package install it for phpize
 ```
 sudo apt-get install php-dev
 ```
-Clone, make, and install the php-rar module
+Clone, make, and install the php-rar module. (You can also download from https://pecl.php.net/package/rar)
 ```
 git clone https://github.com/cataphract/php-rar && php-rar
 phpize && ./config && make && sudo make install
