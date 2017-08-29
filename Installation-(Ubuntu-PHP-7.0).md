@@ -1,0 +1,19 @@
+### php-rar
+If you don't have the php-dev package install it for phpize
+```
+sudo apt-get install php-dev
+```
+Clone, make, and install the php-rar module
+```
+git clone https://github.com/cataphract/php-rar && php-rar
+phpize && ./config && make && sudo make install
+```
+Create the symbolic link for the rar module.
+```
+echo "extension=rar.so" > /etc/php/7.0/modules-available/rar.ini
+ln -s /etc/php/7.0/modules-available/rar.ini /etc/php/7.0/cli/conf.d/
+```
+Restart php-fpm
+```
+sudo systemctl restart php7.0-fpm
+```
