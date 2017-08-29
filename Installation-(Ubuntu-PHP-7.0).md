@@ -1,5 +1,5 @@
 ### php-intl
-libicu should be installed by default on Ubuntu but just in case it's not
+libicu, which php-intl depends on, should be installed by default on Ubuntu but just in case it's not
 ```
 sudo apt-get install libicu57
 ```
