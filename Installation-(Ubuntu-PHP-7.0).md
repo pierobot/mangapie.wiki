@@ -1,3 +1,12 @@
+### php-intl
+libicu should be installed by default on Ubuntu but just in case it's not
+```
+sudo apt-get install libicu57
+```
+Install the php-intl package
+```
+sudo apt-get install php7.0-intl
+```
 ### php-rar
 If you don't have the php-dev package install it for phpize
 ```
