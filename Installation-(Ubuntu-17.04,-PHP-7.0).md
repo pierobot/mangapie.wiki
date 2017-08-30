@@ -5,7 +5,7 @@ sudo apt-get install composer
 ```
 ### php-fpm
 ```
-sudo apt-get install php7.0-fpm, php7.0-common
+sudo apt-get install php7.0-fpm, php7.0-common php7.0-dev
 ```
 ### php-curl
 ```
@@ -17,10 +17,6 @@ Install the php-intl package
 sudo apt-get install php7.0-intl
 ```
 ### php-rar
-If you don't have the php-dev package install it for phpize
-```
-sudo apt-get install php7.0-dev
-```
 Clone, make, and install the php-rar module. (You can also download from https://pecl.php.net/package/rar)
 ```
 git clone https://github.com/cataphract/php-rar && php-rar
