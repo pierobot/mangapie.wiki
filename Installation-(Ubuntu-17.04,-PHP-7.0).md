@@ -1,3 +1,20 @@
+# Install Dependencies
+### composer
+```
+sudo apt-get install composer
+```
+### php-fpm
+```
+sudo apt-get install php7.0-fpm, php7.0-common
+```
+### php-curl
+```
+sudo apt-get install php7.0-curl
+```
+### php-xml
+```
+sudo apt-get install php7.0-xml
+```
 ### php-intl
 libicu, which php-intl depends on, should be installed by default on Ubuntu but just in case it's not
 ```
@@ -25,4 +42,10 @@ ln -s /etc/php/7.0/modules-available/rar.ini /etc/php/7.0/cli/conf.d/
 Restart php-fpm
 ```
 sudo systemctl restart php7.0-fpm
+```
+# Install mangapie
+Clone and install
+```
+git clone https://github.com/pierobot/mangapie && cd mangapie
+composer install
 ```
