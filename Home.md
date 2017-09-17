@@ -1,5 +1,3 @@
-Welcome to the mangapie wiki!
-
 ### Directory structure of libraries
 Mangapie expects a directory structure to look like the following
 - Manga1
