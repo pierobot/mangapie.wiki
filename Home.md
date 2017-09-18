@@ -12,7 +12,8 @@ If, for some very strange reason, your directory structure looks like
   - Name (Someone-Something)
   - [Someone] Name v01-25 (Complete)
 
-Then I advise you to create another directory with symbolic links to these.
+Then I advise you to create another directory with symbolic links to these.  
+I would also advise you to name them according to what MangaUpdates has them as.
 ```
 mkdir Manga && cd Manga
 ln -s "/path/to/manga/[Something] Name (Complete)" "Name"
