@@ -10,7 +10,7 @@ Mangapie expects a directory structure to look like the following
 If, for some very strange reason, your directory structure looks like
 - Manga1
   - Name (Someone-Something)
-  - [Someone] Name (Complete)
+  - [Someone] Name v01-25 (Complete)
 
 Then I advise you to create another directory with symbolic links to these.
 ```
