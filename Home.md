@@ -15,5 +15,5 @@ If, for some very strange reason, your directory structure looks like
 Then I advise you to create another directory with symbolic links to these.
 ```
 mkdir Manga && cd Manga
-ln -s "/path/to/manga/name" "SimpleNameHere"
+ln -s "/path/to/manga/[Something] Name (Complete)" "Name"
 ```
