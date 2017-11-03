@@ -7,8 +7,8 @@ Mangapie expects a directory structure to look like the following
   - Yet Another Name
   - Strange, this name
 
-If, for some very strange reason, your directory structure looks like
-- Manga1
+If, for some **very strange** reason, your directory structure looks like
+- Manga1-top-directory
   - Name (Someone-Something)
   - [Someone] Name v01-25 (Complete)
 
