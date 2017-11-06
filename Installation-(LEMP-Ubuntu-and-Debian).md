@@ -58,9 +58,9 @@ composer install
 You must run these from the root directory of mangapie.
 www-data should be replaced by the user your web server is running as.
 ```
-sudo chown -R someuser:www-data storage
+sudo chown -R www-data:www-data storage
 sudo chmod -R ug+w storage
-sudo chown -R someuser:www-data bootstrap/cache
+sudo chown -R www-data:www-data bootstrap/cache
 sudo chmod -R ug+w bootstrap/cache
 ```
 
