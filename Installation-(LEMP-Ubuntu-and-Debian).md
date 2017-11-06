@@ -131,7 +131,7 @@ server {
 server {
     listen 127.0.0.1:8000;
     server_name mangapie;
-    root /home/pierobot/github/mangapie/;
+    root /var/www/mangapie/;
 
     index index.php;
 
