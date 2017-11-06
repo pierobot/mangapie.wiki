@@ -37,7 +37,7 @@ sudo systemctl restart php7.0-fpm
 Install MySQL or MariaDB server.
 ```
 sudo apt-get install mysql-server # mariadb-server
-mysql_secure_installation # helper to add basic security your server
+mysql_secure_installation # helper to improve security for both mysql and mariadb
 ```
 Create a user and database
 ```
