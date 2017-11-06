@@ -56,7 +56,6 @@ composer install
 ```
 # Grant privileges to storage
 You must run these from the root directory of mangapie.
-www-data should be replaced by the user your web server is running as.
 ```
 sudo chown -R www-data:www-data storage
 sudo chmod -R ug+w storage
