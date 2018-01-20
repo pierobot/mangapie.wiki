@@ -53,7 +53,7 @@ quit
 Clone and install
 ```
 git clone https://github.com/pierobot/mangapie && cd mangapie
-composer install
+composer install --no-dev
 ```
 ### Grant privileges to storage
 You must run these from the root directory of mangapie.
