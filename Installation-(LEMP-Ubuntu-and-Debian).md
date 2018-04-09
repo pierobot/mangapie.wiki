@@ -25,7 +25,7 @@ ln -s /etc/php/7.1/mods-available/rar.ini /etc/php/7.1/fpm/conf.d/20-rar.ini
 ```
 ### php-gd or php-imagick
 You can choose to install either one. I recommend gd.   
-``sudo apt-get install php-gd`` or ``sudo apt-get install php-imagick``
+``sudo apt-get install php7.1-gd`` or ``sudo apt-get install php7.1-imagick``
 
 ### Restart php-fpm
 ```
