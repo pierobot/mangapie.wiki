@@ -1,6 +1,6 @@
 ### Updating PHP versions
 The steps to update are pretty much the same as those from the installation.
-Install the required extensions for the version and make sure you update the fpm socket in your nginx config file.
+Install the required php version and extensions and make sure you update the fpm socket path in your nginx config file.
 
 
 ### Update the repository
