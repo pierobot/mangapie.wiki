@@ -4,15 +4,15 @@
 sudo apt-get install composer
 ```
 ### php-fpm
-Of course, if you want the latest php-fpm just remove the 7.0 from the packages below and use 7.x for whatever other commands and paths further below.
+Of course, if you want the latest php-fpm just remove the 7.1 from the packages below and use 7.x for whatever other commands and paths further below.
 ```
-sudo apt-get install php7.0-fpm php7.0-common php7.0-dev && \
-                     php7.0-curl && \
-                     php7.0-intl && \
-                     php7.0-mbstring && \
-                     php7.0-mysql && \ # This is for both MySQL and MariaDB
-                     php7.0-zip && \
-                     php7.0-xml
+sudo apt-get install php7.1-fpm php7.1-common php7.1-dev && \
+                     php7.1-curl && \
+                     php7.1-intl && \
+                     php7.1-mbstring && \
+                     php7.1-mysql && \ # This is for both MySQL and MariaDB
+                     php7.1-zip && \
+                     php7.1-xml
 ```
 ### php-rar
 ```
@@ -20,8 +20,8 @@ sudo pecl install rar
 ```
 Create the symbolic link for the rar module.
 ```
-echo "extension=rar.so" > /etc/php/7.0/mods-available/rar.ini
-ln -s /etc/php/7.0/mods-available/rar.ini /etc/php/7.0/fpm/conf.d/20-rar.ini
+echo "extension=rar.so" > /etc/php/7.1/mods-available/rar.ini
+ln -s /etc/php/7.1/mods-available/rar.ini /etc/php/7.1/fpm/conf.d/20-rar.ini
 ```
 ### php-gd or php-imagick
 You can choose to install either one. I recommend gd.   
@@ -29,7 +29,7 @@ You can choose to install either one. I recommend gd.
 
 ### Restart php-fpm
 ```
-sudo systemctl restart php7.0-fpm
+sudo systemctl restart php7.1-fpm
 ```
 
 # DBMS
@@ -124,12 +124,12 @@ server {
     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
 
     location /mangapie/ {
-        proxy_pass http://127.0.0.1:8000/;
+        proxy_pass http://127.1.0.1:8000/;
     }
 }
 
 server {
-    listen 127.0.0.1:8000;
+    listen 127.1.0.1:8000;
     server_name mangapie;
     root /var/www/mangapie/;
 
@@ -144,7 +144,7 @@ server {
 
         include fastcgi.conf;
         fastcgi_index index.php;
-        fastcgi_pass unix:/run/php/php7.0-fpm.sock;
+        fastcgi_pass unix:/run/php/php7.1-fpm.sock;
     }
 }
 ```
