@@ -152,10 +152,27 @@ If you chose to install ``php-imagick`` then change the following line in ``conf
 to  
 ``'driver' => 'imagick'``  
 
-### Scheduler
+### Auto-updating your libraries
+There are two methods you can use.
+
+#### inotify
+You will receive nearly instant events whenever directories and files are added or removed.
+This will require you to have a console running in the background.  
+``php artisan mangapie:watch``  
+
+In order for this feature to work as good as possible, ensure the following file has a value that can handle the number of directories and files in your libraries.  
+``/proc/sys/fs/inotify/max_user_watches``
+
+#### Scheduled scans
+If your OS does not have inotify, or you simply don't wish to use it.  
+
 Add a new task for automatically updating your libraries using ``crontab -e``.  
-Add ``* * * * * php /your/path/to/mangapie/artisan schedule:run >> /dev/null 2>&1`` to the end and save.
+Add ``* * * * * php /your/path/to/mangapie/artisan schedule:run >> /dev/null 2>&1`` to the end and save.  
 The above line will update your library every minute. Tweak to your desires.  
+
+### Watch notifications
+This feature requires you to have a console running in the background.  
+``php artisan queue:listen``
 
 ### Browse
 **Note:** If you are using self-signed certificates, Chrome, Chromium, and Iridium will not cache certain resources. See 
