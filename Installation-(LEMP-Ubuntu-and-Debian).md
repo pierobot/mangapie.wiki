@@ -99,6 +99,8 @@ server {
     listen 443 ssl http2;
     listen [::]:443 ssl http2;
     server_name reverse_proxy;
+    root /var/www/mangapie;
+    index index.php;
         
     ssl_certificate /etc/nginx/certs/mangapie.crt;
     ssl_certificate_key /etc/nginx/certs/mangapie.key;
