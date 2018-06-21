@@ -58,9 +58,9 @@ composer install --no-dev
 ### Grant privileges to storage
 You must run these from the root directory of mangapie.
 ```
-sudo chown -R www-data:www-data storage
+sudo chown -R user:www-data storage
 sudo chmod -R ug+w storage
-sudo chown -R www-data:www-data bootstrap/cache
+sudo chown -R user:www-data bootstrap/cache
 sudo chmod -R ug+w bootstrap/cache
 ```
 
