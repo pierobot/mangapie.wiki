@@ -10,6 +10,11 @@ git pull
 php artisan up
 ```
 
+### Restart the queue worker
+Ctrl+C in the queue worker's terminal  
+``php artisan queue:work``
+
+
 ### Update dependencies and re-init
 ```
 composer install
