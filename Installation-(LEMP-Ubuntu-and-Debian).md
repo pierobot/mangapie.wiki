@@ -172,9 +172,9 @@ Add a new task for automatically updating your libraries using ``crontab -e``.
 Add ``* * * * * php /your/path/to/mangapie/artisan schedule:run >> /dev/null 2>&1`` to the end and save.  
 The above line will update your library every minute. Tweak to your desires.  
 
-### Watch notifications
-This feature requires you to have a console running in the background.  
-``php artisan queue:listen``
+#### Queue worker
+``php artisan queue:work``
+You will have to restart this process if you update mangapie.
 
 ### Browse
 **Note:** If you are using self-signed certificates, Chrome, Chromium, and Iridium will not cache certain resources. See 
