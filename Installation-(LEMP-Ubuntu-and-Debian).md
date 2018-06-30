@@ -125,6 +125,11 @@ server {
         try_files $uri $uri/ /index.php$is_args$args;
     }
 
+    location ^~ /avatars {
+        internal;
+        alias /var/www/mangapie/storage/app/public/avatars/;
+    }
+
     location ~ \.php$ {
         try_files $uri =404;
 
