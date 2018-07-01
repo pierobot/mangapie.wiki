@@ -131,12 +131,12 @@ server {
 
     location ^~ /avatars {
         internal;
-        alias /var/www/mangapie/storage/app/public/avatars/;
+        alias /var/www/mangapie/storage/app/avatars/;
     }
 
     location ^~ /covers {
         internal;
-        alias /var/www/mangapie/storage/app/public/covers/;
+        alias /var/www/mangapie/storage/app/covers/;
     }
 
     location ~ \.php$ {
