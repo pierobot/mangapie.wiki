@@ -130,6 +130,11 @@ server {
         alias /var/www/mangapie/storage/app/public/avatars/;
     }
 
+    location ^~ /covers {
+        internal;
+        alias /var/www/mangapie/storage/app/public/covers/;
+    }
+
     location ~ \.php$ {
         try_files $uri =404;
 
