@@ -64,8 +64,8 @@ sudo chown -R user:www-data bootstrap/cache
 sudo chmod -R ug+w bootstrap/cache
 ```
 ```
-sudo chmod -R ug+w storage/app/public/avatars
-sudo chmod -R ug+w storage/app/public/covers
+sudo chmod -R ug+w storage/app/avatars
+sudo chmod -R ug+w storage/app/covers
 ```
 
 # Web server
