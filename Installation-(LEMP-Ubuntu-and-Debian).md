@@ -55,13 +55,15 @@ Clone and install
 git clone https://github.com/pierobot/mangapie && cd mangapie
 composer install --no-dev
 ```
-### Grant privileges to storage
+### Grant privileges
 You must run these from the root directory of mangapie.
 ```
 sudo chown -R user:www-data storage
 sudo chmod -R ug+w storage
 sudo chown -R user:www-data bootstrap/cache
 sudo chmod -R ug+w bootstrap/cache
+sudo chmod -R ug+w storage/app/public/avatars
+sudo chmod -R ug+w storage/app/public/covers
 ```
 
 # Web server
