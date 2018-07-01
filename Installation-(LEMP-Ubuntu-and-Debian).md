@@ -62,6 +62,8 @@ sudo chown -R user:www-data storage
 sudo chmod -R ug+w storage
 sudo chown -R user:www-data bootstrap/cache
 sudo chmod -R ug+w bootstrap/cache
+```
+```
 sudo chmod -R ug+w storage/app/public/avatars
 sudo chmod -R ug+w storage/app/public/covers
 ```
