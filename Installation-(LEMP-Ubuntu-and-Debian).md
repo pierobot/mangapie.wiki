@@ -154,7 +154,8 @@ sudo systemctl reload nginx
 ```
 # Mangapie
 ### Environment
-Create the .env file and edit the APP_URL and DB fields in the .env file
+Create the .env file and edit the APP_URL and DB fields in the .env file.  
+Additionally, make sure to set APP_DEBUG to false.
 ```
 cp .env.example .env
 ```
