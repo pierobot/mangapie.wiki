@@ -175,7 +175,6 @@ to
 There are two methods you can use.
 
 #### inotify
-``sudo pecl install inotify``  
 You will receive nearly instant events whenever directories and files are added or removed.
 This will require you to have a console running in the background.  
 ``php artisan mangapie:watch``  
