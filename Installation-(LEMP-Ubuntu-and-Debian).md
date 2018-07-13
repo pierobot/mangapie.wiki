@@ -9,6 +9,7 @@ Of course, if you want the latest php-fpm just remove the 7.1 from the packages 
 sudo apt-get install php7.1-fpm php7.1-common php7.1-dev && \
                      php7.1-curl && \
                      php7.1-intl && \
+                     php7.1-inotify && \
                      php7.1-mbstring && \
                      php7.1-mysql && \ # This is for both MySQL and MariaDB
                      php7.1-zip && \
