@@ -1,3 +1,8 @@
+# Queue Workers
+## UnexpectedValueException permission denied for log files
+You must run the queue workers as the web user.  
+``sudo -u www-data sh -c "php /var/www/mangapie/artisan queue:listen"``
+
 # Corrupted Images
 ## RAR/CBR archives
 There is a known bug in the rar package where images larger than ``RAR_CHUNK_BUFFER_SIZE`` will become corrupt.  
