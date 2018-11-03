@@ -15,10 +15,10 @@ In order for the test environment to be loaded properly, you **must clear** your
 
 ### Running
 If you're looking to run all the tests:  
-``./vendor/phpunit/phpunit/phpunit``
+``./vendor/bin/phpunit``
 
 If you're looking to run a specific test:  
-``./vendor/phpunit/phpunit/phpunit tests/Unit/SomeTest.php``
+``./vendor/bin/phpunit tests/Unit/SomeTest.php``
 
 If you'd like to see coverage results, just add ``--coverage-html=coverage`` to the command  
 and a new folder called coverage will be created.
