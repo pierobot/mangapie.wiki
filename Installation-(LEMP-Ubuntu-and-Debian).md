@@ -195,7 +195,8 @@ Add ``* * * * * php /your/path/to/mangapie/artisan schedule:run >> /dev/null 2>&
 The above line will update your library every minute. Tweak to your desires.  
 
 #### Queue worker
-``php artisan queue:work``  
+**Important: The queue worker must be run as the web user.**  
+``sudo -u www-data sh -c "php /var/www/mangapie/artisan queue:listen"``  
 You will have to restart this process if you update mangapie.
 
 ### Browse
