@@ -1,3 +1,8 @@
+# Installation
+## This cache store does not support tagging 
+You need to use a cache driver that supports tags.  
+https://laravel.com/docs/5.5/cache#cache-tags
+
 # Queue Workers
 ## UnexpectedValueException permission denied for log files
 You must run the queue workers as the web user.  
