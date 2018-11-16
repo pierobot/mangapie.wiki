@@ -28,6 +28,9 @@ ln -s /etc/php/7.1/mods-available/rar.ini /etc/php/7.1/cli/conf.d/20-rar.ini
 If your OS supports inotify, it is suggested you use this.
 ```
 sudo pecl install inotify
+```
+Create the symbolic link for the rar module.
+```
 echo "extension=inotify.so" > /etc/php/7.1/mods-available/inotify.ini
 ln -s /etc/php/7.1/mods-available/inotify.ini /etc/php/7.1/fpm/conf.d/20-inotify.ini
 ln -s /etc/php/7.1/mods-available/inotify.ini /etc/php/7.1/cli/conf.d/20-inotify.ini
