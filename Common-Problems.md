@@ -3,6 +3,18 @@
 You need to use a cache driver that supports tags.  
 https://laravel.com/docs/5.5/cache#cache-tags
 
+# General
+## Class 'Barryvdh\LaravelIdeHelper\IdeHelperServiceProvider' not found
+You probably have ``APP_DEBUG`` set to ``true`` in your ``.env`` file.  
+This requires the installation of dev dependencies. Simply run  
+```
+composer install
+```
+Once you are done debugging, set ``APP_DEBUG`` to ``false`` and optionally remove the dev dependencies.
+```
+composer install --no-dev
+```
+
 # Queue Workers
 ## UnexpectedValueException permission denied for log files
 You must run the queue workers as the web user.  
