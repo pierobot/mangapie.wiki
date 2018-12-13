@@ -191,8 +191,15 @@ You will receive nearly instant events whenever directories and files are added 
 This will require you to have a console running in the background.  
 ``php artisan mangapie:watch``  
 
-In order for this feature to work as good as possible, ensure the following file has a value that can handle the number of directories and files in your libraries.  
-``/proc/sys/fs/inotify/max_user_watches``
+Increase ``max_user_instances`` and ``max_user_watches`` to avoid reaching limits on inotify descriptors with large libraries. You can do this by adding the following lines to ``/etc/sysctl.conf``.  
+```
+fs.inotify.max_user_instances=256
+fs.inotify.max_user_watches=6553600
+```
+You probably don't need that many watches but I doubt the kernel allocates all that at once anyways :man_shrugging: 
+
+Finally, apply the new config.  
+``sudo sysctl -p``
 
 #### Scheduled scans
 If your OS does not have inotify, or you simply don't wish to use it.  
