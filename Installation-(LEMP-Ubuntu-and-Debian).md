@@ -63,6 +63,11 @@ quit
 Clone and install
 ```
 git clone https://github.com/pierobot/mangapie && cd mangapie
+```
+Create the .env file and edit the APP_URL and DB fields in the .env file.  
+Additionally, make sure to set APP_DEBUG to false.
+cp .env.example .env
+```
 composer install --no-dev
 ```
 ### Grant privileges
@@ -166,11 +171,6 @@ sudo systemctl reload nginx
 ```
 # Mangapie
 ### Environment
-Create the .env file and edit the APP_URL and DB fields in the .env file.  
-Additionally, make sure to set APP_DEBUG to false.
-```
-cp .env.example .env
-```
 Initialize mangapie
 ```
 php artisan mangapie:init
