@@ -37,6 +37,10 @@ ln -s /etc/php/7.1/mods-available/inotify.ini /etc/php/7.1/cli/conf.d/20-inotify
 You can choose to install either one. I recommend gd.   
 ``sudo apt-get install php7.1-gd`` or ``sudo apt-get install php7.1-imagick``
 
+### redis-server
+Install redis-server.  
+``sudo apt install redis-server``
+
 ### Restart php-fpm
 ```
 sudo systemctl restart php7.1-fpm
@@ -65,8 +69,12 @@ Clone and install
 git clone https://github.com/pierobot/mangapie && cd mangapie
 ```
 Create the .env file and edit the APP_URL and DB fields in the .env file.  
-Additionally, make sure to set APP_DEBUG to false.
+Additionally, make sure to set APP_DEBUG to false.  
+```
 cp .env.example .env
+```
+Open the .env file with your favorite editor and change ``CACHE_DRIVER`` to ``redis``.  
+Finally, install the packages.
 ```
 composer install --no-dev
 ```
