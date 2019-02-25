@@ -14,7 +14,7 @@ sudo pecl install rar
 ```
 Create the symbolic link for the rar module.
 ```
-echo "extension=rar.so" > sudo tee --append /etc/php/7.1/mods-available/rar.ini
+echo "extension=rar.so" | sudo tee --append /etc/php/7.1/mods-available/rar.ini
 sudo ln -s /etc/php/7.1/mods-available/rar.ini /etc/php/7.1/fpm/conf.d/20-rar.ini
 sudo ln -s /etc/php/7.1/mods-available/rar.ini /etc/php/7.1/cli/conf.d/20-rar.ini
 ```
@@ -25,7 +25,7 @@ sudo pecl install inotify
 ```
 Create the symbolic link for the inotify module.
 ```
-echo "extension=inotify.so" > sudo tee --append /etc/php/7.1/mods-available/inotify.ini
+echo "extension=inotify.so" | sudo tee --append /etc/php/7.1/mods-available/inotify.ini
 ln -s /etc/php/7.1/mods-available/inotify.ini /etc/php/7.1/fpm/conf.d/20-inotify.ini
 ln -s /etc/php/7.1/mods-available/inotify.ini /etc/php/7.1/cli/conf.d/20-inotify.ini
 ```
