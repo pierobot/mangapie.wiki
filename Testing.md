@@ -1,10 +1,10 @@
 ### Database
-Mangapie runs its tests in a separate database called 'mangapie_testing'.  
+Mangapie runs its tests in a separate database called 'mangapie_tests'.  
 Therefore, you must create it.
 ```bash
 mysql -u root -p
-create database mangapie_testing;
-grant all privileges on mangapie_testing.* to 'mangapie'@'localhost';
+create database mangapie_tests;
+grant all privileges on mangapie_tests.* to 'mangapie'@'localhost';
 flush privileges;
 quit
 ```
