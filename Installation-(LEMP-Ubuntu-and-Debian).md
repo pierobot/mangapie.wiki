@@ -3,6 +3,10 @@
 ```
 sudo apt-get install composer
 ```
+**Note:** Composer will be outdated on some Debian distros. If you are running one, install using
+```
+curl -sS https://getcomposer.org/installer | php && mv composer.phar /usr/local/bin/composer && chmod +x /usr/local/bin/composer
+```
 ### php-fpm
 Of course, if you want the latest php-fpm just remove the 7.1 from the packages below and use 7.x for whatever other commands and paths further below.
 ```
