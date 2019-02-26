@@ -229,5 +229,5 @@ password: dev
 ```
 
 * **Important**: Change the dev password ``User->Settings->Edit``
-* Add a library ``Admin->Libraries->Create``
+* Add a library ``Admin->Libraries->Create`` and scan it with the update button in the modify tab.
 * Optionally, create a separate user
