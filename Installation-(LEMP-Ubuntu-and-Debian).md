@@ -1,3 +1,7 @@
+# Warning
+These instructions were written with Debian Buster in mind.
+Your mileage may vary. 
+
 # Install Dependencies
 ### composer
 ```
@@ -8,9 +12,9 @@ sudo apt-get install composer
 curl -sS https://getcomposer.org/installer | php && mv composer.phar /usr/local/bin/composer && chmod +x /usr/local/bin/composer
 ```
 ### php-fpm
-Of course, if you want the latest php-fpm just remove the 7.1 from the packages below and use 7.x for whatever other commands and paths further below.
+Of course, if you want the latest php-fpm just remove the 7.3 from the packages below and use 7.x for whatever other commands and paths further below.
 ```
-sudo apt-get install php7.1-{fpm,common,curl,intl,mbstring,mysql,zip,xml}
+sudo apt-get install php7.3-{fpm,common,curl,intl,mbstring,mysql,zip,xml}
 ```
 ### php-rar
 ```
@@ -18,9 +22,9 @@ sudo pecl install rar
 ```
 Create the symbolic link for the rar module.
 ```
-echo "extension=rar.so" | sudo tee --append /etc/php/7.1/mods-available/rar.ini
-sudo ln -s /etc/php/7.1/mods-available/rar.ini /etc/php/7.1/fpm/conf.d/20-rar.ini
-sudo ln -s /etc/php/7.1/mods-available/rar.ini /etc/php/7.1/cli/conf.d/20-rar.ini
+echo "extension=rar.so" | sudo tee --append /etc/php/7.3/mods-available/rar.ini
+sudo ln -s /etc/php/7.3/mods-available/rar.ini /etc/php/7.3/fpm/conf.d/20-rar.ini
+sudo ln -s /etc/php/7.3/mods-available/rar.ini /etc/php/7.3/cli/conf.d/20-rar.ini
 ```
 ### php-inotify
 If your OS supports inotify, it is suggested you use this.
@@ -29,13 +33,13 @@ sudo pecl install inotify
 ```
 Create the symbolic link for the inotify module.
 ```
-echo "extension=inotify.so" | sudo tee --append /etc/php/7.1/mods-available/inotify.ini
-ln -s /etc/php/7.1/mods-available/inotify.ini /etc/php/7.1/fpm/conf.d/20-inotify.ini
-ln -s /etc/php/7.1/mods-available/inotify.ini /etc/php/7.1/cli/conf.d/20-inotify.ini
+echo "extension=inotify.so" | sudo tee --append /etc/php/7.3/mods-available/inotify.ini
+ln -s /etc/php/7.3/mods-available/inotify.ini /etc/php/7.3/fpm/conf.d/20-inotify.ini
+ln -s /etc/php/7.3/mods-available/inotify.ini /etc/php/7.3/cli/conf.d/20-inotify.ini
 ```
 ### php-gd or php-imagick
 You can choose to install either one. I recommend gd.   
-``sudo apt-get install php7.1-gd`` or ``sudo apt-get install php7.1-imagick``
+``sudo apt-get install php7.3-gd`` or ``sudo apt-get install php7.3-imagick``
 
 ### redis-server
 Install redis-server.  
@@ -43,7 +47,7 @@ Install redis-server.
 
 ### Restart php-fpm
 ```
-sudo systemctl restart php7.1-fpm
+sudo systemctl restart php7.3-fpm
 ```
 
 # DBMS
@@ -169,7 +173,7 @@ server {
 
         include fastcgi.conf;
         fastcgi_index index.php;
-        fastcgi_pass unix:/run/php/php7.1-fpm.sock;
+        fastcgi_pass unix:/run/php/php7.3-fpm.sock;
     }
 }
 ```
