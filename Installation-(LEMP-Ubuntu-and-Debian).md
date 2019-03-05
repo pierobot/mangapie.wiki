@@ -12,7 +12,6 @@ sudo apt-get install composer
 curl -sS https://getcomposer.org/installer | php && mv composer.phar /usr/local/bin/composer && chmod +x /usr/local/bin/composer
 ```
 ### php-fpm
-Of course, if you want the latest php-fpm just remove the 7.3 from the packages below and use 7.x for whatever other commands and paths further below.
 ```
 sudo apt-get install php7.3-{fpm,common,curl,intl,mbstring,mysql,zip,xml}
 ```
