@@ -167,6 +167,11 @@ server {
         alias /var/www/mangapie/storage/app/covers/;
     }
 
+    location ^~ /previews {
+        internal;
+        alias /var/www/mangapie/storage/app/previews/;
+    }
+
     location ~ \.php$ {
         try_files $uri =404;
 
