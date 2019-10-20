@@ -89,12 +89,6 @@ sudo chmod -R ug+w storage
 sudo chown -R www-data:www-data bootstrap/cache
 sudo chmod -R ug+w bootstrap/cache
 ```
-```
-sudo chown -R www-data:www-data storage/app/avatars
-sudo chmod -R ug+w storage/app/avatars
-sudo chown -R www-data:www-data storage/app/covers
-sudo chmod -R ug+w storage/app/covers
-```
 
 # Web server
 ### Nginx
