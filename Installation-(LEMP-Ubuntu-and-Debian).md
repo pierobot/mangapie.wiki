@@ -161,6 +161,11 @@ server {
         alias /var/www/mangapie/storage/app/covers/;
     }
 
+    location ^~ /images {
+        internal;
+        alias /var/www/mangapie/storage/app/images/;
+    }
+
     location ^~ /previews {
         internal;
         alias /var/www/mangapie/storage/app/previews/;
