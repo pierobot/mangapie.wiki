@@ -10,15 +10,14 @@ git pull
 php artisan up
 ```
 
-### Restart the queue worker
-Ctrl+C in the queue worker's terminal  
-``php artisan queue:work``
-
-
 ### Update dependencies and re-init
 ```
 composer install
 php artisan mangapie:init
 ```
+
+### Restart the queue worker
+Ctrl+C in the queue worker's terminal  
+``php artisan queue:work``
 
 ### Read the wiki again for changes in packages that need to be installed
