@@ -13,7 +13,7 @@ curl -sS https://getcomposer.org/installer | php && mv composer.phar /usr/local/
 ```
 ### php-fpm
 ```
-sudo apt-get install php7.3-{fpm,common,curl,intl,mbstring,mysql,zip,xml}
+sudo apt-get install php7.3-{fpm,common,bcmath,curl,intl,mbstring,mysql,zip,xml}
 ```
 ### php-rar
 ```
