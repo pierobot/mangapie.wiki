@@ -15,6 +15,7 @@ curl -sS https://getcomposer.org/installer | php && mv composer.phar /usr/local/
 ```
 sudo apt-get install php7.3-{fpm,common,bcmath,curl,intl,mbstring,mysql,zip,xml}
 ```
+If you will be running tests with phpunit, then you will also need ``php7.3-xdebug``.
 ### php-rar
 ```
 sudo pecl install rar
