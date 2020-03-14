@@ -14,6 +14,7 @@ php artisan up
 ### Update dependencies and re-init
 ```
 composer install
+composer dump
 php artisan mangapie:init
 ```
 
