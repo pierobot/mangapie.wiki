@@ -208,7 +208,7 @@ This will require you to have a console running in the background.
 Increase ``max_user_instances`` and ``max_user_watches`` to avoid reaching limits on inotify descriptors with large libraries. You can do this by adding the following lines to ``/etc/sysctl.conf``.  
 ```
 fs.inotify.max_user_instances=256
-fs.inotify.max_user_watches=6553600
+fs.inotify.max_user_watches=65536
 ```
 You probably don't need that many watches but I doubt the kernel allocates all that at once anyways :man_shrugging: 
 
