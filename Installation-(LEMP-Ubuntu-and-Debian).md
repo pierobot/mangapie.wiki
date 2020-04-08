@@ -125,7 +125,7 @@ server {
 server {
     listen 443 ssl http2;
     listen [::]:443 ssl http2;
-    server_name reverse_proxy;
+    server_name mangapie;
     root /var/www/mangapie/public;
     index index.php;
         
