@@ -1,9 +1,12 @@
 # Warning
+
 These instructions were written with Debian Buster in mind.
-Your mileage may vary. 
+Your mileage may vary.
 
 # Install Dependencies
+
 ### composer
+
 ```
 sudo apt-get install composer
 ```
@@ -11,22 +14,58 @@ sudo apt-get install composer
 ```
 curl -sS https://getcomposer.org/installer | php && mv composer.phar /usr/local/bin/composer && chmod +x /usr/local/bin/composer
 ```
+
 ### php-fpm
+
 ```
 sudo apt-get install php7.3-{fpm,common,bcmath,curl,intl,mbstring,mysql,zip,xml}
 ```
 If you will be running tests with phpunit, then you will also need ``php7.3-xdebug``.
+
 ### php-rar
-```
-sudo pecl install rar
-```
-Create the symbolic link for the rar module.
-```
-echo "extension=rar.so" | sudo tee --append /etc/php/7.3/mods-available/rar.ini
-sudo ln -s /etc/php/7.3/mods-available/rar.ini /etc/php/7.3/fpm/conf.d/20-rar.ini
-sudo ln -s /etc/php/7.3/mods-available/rar.ini /etc/php/7.3/cli/conf.d/20-rar.ini
-```
+
+- **PHP >= 7.3**
+    - You will need to build the module yourself as PECL does not have the updated binaries with support for >= 7.3
+    - You have the choice between the main repository and my fork which patches logic that results in corrupt images if they are >= 4 MiB
+        - Main repository
+          - ```bash
+            git clone --single-branch --branch master https://github.com/cataphract/php-rar
+            ```
+        - My fork with patches
+          - ```bash
+            git clone --single-branch --branch patch/fix-incorrect-stream-size https://github.com/pierobot/php-rar
+            ```
+    Install required packages to build php modules:
+    ```bash
+    sudo apt install build-essentials php7.3-dev
+    ```
+    Configure, build, and install php-rar
+    ```bash
+    phpize
+    ./configure
+    make
+    sudo make install
+    ```
+    Create the symbolic link for the rar module.
+    ```
+    echo "extension=rar.so" | sudo tee --append /etc/php/7.3/mods-available/rar.ini
+    sudo ln -s /etc/php/7.3/mods-available/rar.ini /etc/php/7.3/fpm/conf.d/20-rar.ini
+    sudo ln -s /etc/php/7.3/mods-available/rar.ini /etc/php/7.3/cli/conf.d/20-rar.ini
+    ```
+
+- **PHP <= 7.2**
+    ```
+    sudo pecl install rar
+    ```
+    Create the symbolic link for the rar module.
+    ```
+    echo "extension=rar.so" | sudo tee --append /etc/php/7.3/mods-available/rar.ini
+    sudo ln -s /etc/php/7.3/mods-available/rar.ini /etc/php/7.3/fpm/conf.d/20-rar.ini
+    sudo ln -s /etc/php/7.3/mods-available/rar.ini /etc/php/7.3/cli/conf.d/20-rar.ini
+    ```
+
 ### php-inotify
+
 If your OS supports inotify, it is suggested you use this.
 ```
 sudo pecl install inotify
@@ -37,12 +76,15 @@ echo "extension=inotify.so" | sudo tee --append /etc/php/7.3/mods-available/inot
 ln -s /etc/php/7.3/mods-available/inotify.ini /etc/php/7.3/fpm/conf.d/20-inotify.ini
 ln -s /etc/php/7.3/mods-available/inotify.ini /etc/php/7.3/cli/conf.d/20-inotify.ini
 ```
+
 ### php-gd or php-imagick
-You can choose to install either one. I recommend gd.   
+
+You can choose to install either one. I recommend gd.
 ``sudo apt-get install php7.3-gd`` or ``sudo apt-get install php7.3-imagick``
 
 ### redis-server
-Install redis-server.  
+
+Install redis-server.
 ``sudo apt install redis-server``
 
 ### Restart php-fpm
@@ -51,7 +93,9 @@ sudo systemctl restart php7.3-fpm
 ```
 
 # DBMS
+
 ### MySQL
+
 Install MySQL or MariaDB server.
 ```
 sudo apt-get install mysql-server # mariadb-server
@@ -68,21 +112,23 @@ quit
 ```
 
 # Install mangapie
+
 Clone and install
 ```
 git clone https://github.com/pierobot/mangapie && cd mangapie
 ```
-Create the .env file and edit the APP_URL and DB fields in the .env file.  
-Additionally, make sure to set APP_DEBUG to false.  
+Create the .env file and edit the APP_URL and DB fields in the .env file.
+Additionally, make sure to set APP_DEBUG to false.
 ```
 cp .env.example .env
 ```
-Open the .env file with your favorite editor and change ``CACHE_DRIVER`` to ``redis``.  
+Open the .env file with your favorite editor and change ``CACHE_DRIVER`` to ``redis``.
 Finally, install the packages.
 ```
 composer install --no-dev
 ```
 ### Grant privileges
+
 You must run these from the root directory of mangapie.
 ```
 sudo chown -R www-data:www-data storage
@@ -92,12 +138,13 @@ sudo chmod -R ug+w bootstrap/cache
 ```
 
 # Web server
+
 ### Nginx
 Install nginx
 ```
 sudo apt-get install nginx
 ```
-Create the certificates for https. These will be self signed. 
+Create the certificates for https. These will be self signed.
 ```
 sudo mkdir /etc/nginx/certs
 sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/nginx/certs/mangapie.key -out /etc/nginx/certs/mangapie.crt
@@ -108,7 +155,7 @@ cd /etc/nginx/sites-available
 sudo touch mangapie
 sudo ln -s ../sites-available/mangapie ../sites-enabled/mangapie
 ```
-Edit mangapie and configure to your taste.  
+Edit mangapie and configure to your taste.
 Here is an example of how I have mine. It's based off of [Mozilla's SSL config generator.](https://mozilla.github.io/server-side-tls/ssl-config-generator). Tweak to your server and openssl versions.
 Make sure to replace ``root`` below with the path you have mangapie in.
 ```
@@ -128,7 +175,7 @@ server {
     server_name mangapie;
     root /var/www/mangapie/public;
     index index.php;
-        
+
     ssl_certificate /etc/nginx/certs/mangapie.crt;
     ssl_certificate_key /etc/nginx/certs/mangapie.key;
     ssl_session_timeout 1d;
@@ -182,54 +229,62 @@ server {
 }
 ```
 ### Reload nginx
+
 ```
 sudo systemctl reload nginx
 ```
 # Mangapie
+
 ### Environment
+
 Initialize mangapie
 ```
 php artisan mangapie:init
 ```
 
-If you chose to install ``php-imagick`` then change the following line in ``config/image.php``  
-``'driver' => 'gd'``  
-to  
-``'driver' => 'imagick'``  
+If you chose to install ``php-imagick`` then change the following line in ``config/image.php``
+``'driver' => 'gd'``
+to
+``'driver' => 'imagick'``
 
 ### Auto-updating your libraries
+
 There are two methods you can use.
 
 #### inotify
-You will receive nearly instant events whenever directories and files are added or removed.
-This will require you to have a console running in the background.  
-``php artisan mangapie:watch``  
 
-Increase ``max_user_instances`` and ``max_user_watches`` to avoid reaching limits on inotify descriptors with large libraries. You can do this by adding the following lines to ``/etc/sysctl.conf``.  
+You will receive nearly instant events whenever directories and files are added or removed.
+This will require you to have a console running in the background.
+``php artisan mangapie:watch``
+
+Increase ``max_user_instances`` and ``max_user_watches`` to avoid reaching limits on inotify descriptors with large libraries. You can do this by adding the following lines to ``/etc/sysctl.conf``.
 ```
 fs.inotify.max_user_instances=256
 fs.inotify.max_user_watches=65536
 ```
-You probably don't need that many watches but I doubt the kernel allocates all that at once anyways :man_shrugging: 
+You probably don't need that many watches but I doubt the kernel allocates all that at once anyways :man_shrugging:
 
-Finally, apply the new config.  
+Finally, apply the new config.
 ``sudo sysctl -p``
 
 #### Scheduled scans
-If your OS does not have inotify, or you simply don't wish to use it.  
 
-Add a new task for automatically updating your libraries using ``crontab -e``.  
-Add ``* * * * * php /your/path/to/mangapie/artisan schedule:run >> /dev/null 2>&1`` to the end and save.  
-The above line will update your library every minute. Tweak to your desires.  
+If your OS does not have inotify, or you simply don't wish to use it.
+
+Add a new task for automatically updating your libraries using ``crontab -e``.
+Add ``* * * * * php /your/path/to/mangapie/artisan schedule:run >> /dev/null 2>&1`` to the end and save.
+The above line will update your library every minute. Tweak to your desires.
 
 #### Queue worker
-**Important: The queue worker must be run as the web user.**  
-``sudo -u www-data sh -c "php /var/www/mangapie/artisan queue:listen"``  
+
+**Important: The queue worker must be run as the web user.**
+``sudo -u www-data sh -c "php /var/www/mangapie/artisan queue:listen"``
 You will have to restart this process if you update mangapie.
 
 ### Browse
-**Note:** If you are using self-signed certificates, Chrome, Chromium, and Iridium will not cache certain resources. See 
-issue [110649](https://bugs.chromium.org/p/chromium/issues/detail?id=110649) and [103875](https://bugs.chromium.org/p/chromium/issues/detail?id=103875).  
+
+**Note:** If you are using self-signed certificates, Chrome, Chromium, and Iridium will not cache certain resources. See
+issue [110649](https://bugs.chromium.org/p/chromium/issues/detail?id=110649) and [103875](https://bugs.chromium.org/p/chromium/issues/detail?id=103875).
 Open the site in your favorite browser and log-in with the following credentials:
 ```
 username: dev
