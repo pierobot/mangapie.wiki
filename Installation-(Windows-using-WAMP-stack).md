@@ -169,8 +169,8 @@ QUEUE_DRIVER=redis
 Open a command prompt and run the following:
 ```cmd
 cd C:/Bitnami/wampstack/apps/mangapie
-php artisan config:cache
 composer install --no-dev
+php artisan config:cache
 php artisan mangapie:init
 ```
 
