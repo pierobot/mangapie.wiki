@@ -85,8 +85,6 @@ Put the following inside:
     ServerName mangapie
     ServerAlias mangapie
     DocumentRoot "C:\Bitnami\wampstack/apps/mangapie/public"
-	
-    AllowOverride All
     
     Include "C:\Bitnami\wampstack/apps/mangapie/conf/httpd-app.conf"
 </VirtualHost>
@@ -95,8 +93,6 @@ Put the following inside:
     ServerName mangapie
     ServerAlias mangapie
     DocumentRoot "C:\Bitnami\wampstack/apps/mangapie/public"
-	
-    AllowOverride All
 	
     SSLEngine on
     SSLCertificateFile "C:\Bitnami\wampstack/apps/mangapie/conf/certs/server.crt"
