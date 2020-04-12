@@ -106,6 +106,11 @@ Put the following inside:
 </VirtualHost>
 ```
 
+Inside your Apache's ``extra/conf/httpd-vhosts.conf`` add the following:
+```apacheconfig
+Include ""C:\Bitnami\wampstack/apps/mangapie/conf/httpd-vhosts.conf"
+```
+
 Inside ``mangapie/conf`` create a directory named ``certs``. This is where your certificate and key will be placed.   
 For **testing** purposes, you can simply copy ``server.crt`` and ``server.key`` from ``C:\Bitnami\wampstack\apache2\conf``.
 
