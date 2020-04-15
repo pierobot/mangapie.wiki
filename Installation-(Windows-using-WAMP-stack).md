@@ -102,11 +102,6 @@ Put the following inside:
 </VirtualHost>
 ```
 
-Inside your Apache's ``conf/bitnami/bitnami-apps-vhosts.conf`` put the following:
-```apacheconfig
-Include "C:\Bitnami\wampstack/apps/mangapie/conf/httpd-vhosts.conf"
-```  
-
 Inside ``mangapie/conf`` create a directory named ``certs``. This is where your certificate and key will be placed.   
 For **testing** purposes, you can simply copy ``server.crt`` and ``server.key`` from ``C:\Bitnami\wampstack\apache2\conf``.
 
@@ -122,6 +117,11 @@ In ``C:/Bitnami/wampstack/apache2/conf/bitnami/bitnami-apps-prefix.conf`` add th
 ```apacheconfig
 Include "C:/Bitnami/wampstack/apps/mangapie/conf/httpd-prefix.conf"
 ````
+
+In ``C:/Bitnami/wampstack/apache2/conf/bitnami/bitnami-apps-vhosts.conf`` put the following:
+```apacheconfig
+Include "C:\Bitnami\wampstack/apps/mangapie/conf/httpd-vhosts.conf"
+```  
 
 Edit your ``C:/system32/drivers/etc/hosts`` file with administrator privileges and add
 ```
