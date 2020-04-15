@@ -102,7 +102,7 @@ Put the following inside:
 </VirtualHost>
 ```
 
-Inside your Apache's ``conf/extra/httpd-vhosts.conf`` put the following:
+Inside your Apache's ``conf/bitnami/bitnami-apps-vhosts.conf`` put the following:
 ```apacheconfig
 Include "C:\Bitnami\wampstack/apps/mangapie/conf/httpd-vhosts.conf"
 ```  
