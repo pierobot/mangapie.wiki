@@ -132,9 +132,9 @@ Edit your ``C:/system32/drivers/etc/hosts`` file with administrator privileges a
 
 The following additional modules are required with Bitnami's WAMP stack:
 - [rar](https://pecl.php.net/package/rar)
-    - Extract and copy ``php_rar.dll`` to ``C:/Bitnami/php/ext/`` 
+    - Extract and copy ``php_rar.dll`` to ``C:/Bitnami/wampstack/php/ext/`` 
 - [redis](https://pecl.php.net/package/redis)
-    - Extract and copy ``php_redis.dll`` to ``C:/Bitnami/php/ext/``
+    - Extract and copy ``php_redis.dll`` to ``C:/Bitnami/wampstack/php/ext/``
 
 Edit ``C:/Bitnami/wampstack/php/php.ini`` and add or uncomment the following lines:
 ```
