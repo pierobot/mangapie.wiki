@@ -36,7 +36,6 @@ Apache will need the following modules:
 Edit your Apache's ``conf/httpd.conf`` and add the following lines if they are missing or commented out.  
 ```
 LoadModule xsendfile_module modules/mod_xsendfile.so
-Include conf/extra/httpd-vhosts.conf
 ```
 
 Create a directory in ``C:/Bitnami/wampstack/apps`` named ``mangapie``.  
