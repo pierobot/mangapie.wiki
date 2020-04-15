@@ -239,6 +239,7 @@ sudo systemctl reload nginx
 
 Initialize mangapie
 ```
+php artisan config:cache
 php artisan mangapie:init
 ```
 
