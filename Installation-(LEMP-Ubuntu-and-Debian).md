@@ -239,8 +239,8 @@ sudo systemctl reload nginx
 
 Initialize mangapie
 ```
-php artisan config:cache
 php artisan mangapie:init
+php artisan config:cache
 ```
 
 If you chose to install ``php-imagick`` then change the following line in ``config/image.php``
