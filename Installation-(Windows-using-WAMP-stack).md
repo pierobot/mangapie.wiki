@@ -171,8 +171,8 @@ Open a command prompt and run the following:
 ```cmd
 cd C:/Bitnami/wampstack/apps/mangapie
 composer install --no-dev
-php artisan config:cache
 php artisan mangapie:init
+php artisan config:cache
 ```
 
 Mangapie requires you to have a queue worker running or some features may not work.
