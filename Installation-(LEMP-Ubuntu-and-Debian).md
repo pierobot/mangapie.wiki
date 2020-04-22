@@ -1,7 +1,8 @@
 # Warning
 
 These instructions were written with Debian Buster in mind.
-Your mileage may vary.
+Your mileage may vary, especially if you use outdated packages.  
+If you encounter any problems, check https://github.com/pierobot/mangapie/wiki/Common-Problems
 
 # Install Dependencies
 
