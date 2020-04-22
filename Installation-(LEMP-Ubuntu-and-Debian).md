@@ -157,7 +157,8 @@ sudo ln -s ../sites-available/mangapie ../sites-enabled/mangapie
 ```
 Edit mangapie and configure to your taste.
 Here is an example of how I have mine. It's based off of [Mozilla's SSL config generator.](https://mozilla.github.io/server-side-tls/ssl-config-generator). Tweak to your server and openssl versions.
-Make sure to replace ``root`` below with the path you have mangapie in.
+**Make sure to replace ``root`` below with the path you have mangapie in.  
+Also be sure that php7.3-fpm.sock below is correct. It will usually be enough to change it to your version of PHP.**
 ```
 # Server config for sites-enabled/default
 server {
