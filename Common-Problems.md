@@ -18,7 +18,7 @@ Once you are done debugging, set ``APP_DEBUG`` to ``false`` and optionally remov
 composer install --no-dev
 ```
 
-## max key length is 767 bytes
+## Syntax error or access violation: 1071 Specified key was too long; max key length is 767 bytes
 You are likely running an outdated version of mysql or mariadb.  
 The easy fix is to replace the following in ``config/database.php``
 ```
