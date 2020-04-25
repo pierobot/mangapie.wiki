@@ -2,6 +2,12 @@
 
 Follow the [LEMP guide](https://github.com/pierobot/mangapie/wiki/Installation-(LEMP-Ubuntu-and-Debian)), up until you reach the web server part. You will want to read the web server part on this page. Everything else will remain the same.
 
+**Afterwards, make sure your .env file has:**  
+```
+APP_WEB_SERVER=apache
+```
+Run ``php artisan config:cache``
+
 ### Web server
 
 Install apache and mod_xsendfile  
@@ -76,8 +82,3 @@ SSLStaplingCache "shmcb:logs/ssl_stapling(32768)"
 
 Reload apache  
 ``sudo systemctl restart apache2``
-
-**Keep following the LEMP guide until you reach the part where you edit your .env file. You will need to add:**  
-```
-APP_WEB_SERVER=apache
-```
