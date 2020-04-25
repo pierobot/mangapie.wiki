@@ -76,3 +76,8 @@ SSLStaplingCache "shmcb:logs/ssl_stapling(32768)"
 
 Reload apache  
 ``sudo systemctl restart apache2``
+
+**Keep following the LEMP guide until you reach the part where you edit your .env file. You will need to add:**  
+```
+APP_WEB_SERVER=apache
+```
