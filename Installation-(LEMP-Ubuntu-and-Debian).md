@@ -201,24 +201,9 @@ server {
         try_files $uri $uri/ /index.php$is_args$args;
     }
 
-    location ^~ /avatars {
+    location ^~ /public {
         internal;
-        alias /var/www/mangapie/storage/app/avatars/;
-    }
-
-    location ^~ /covers {
-        internal;
-        alias /var/www/mangapie/storage/app/covers/;
-    }
-
-    location ^~ /images {
-        internal;
-        alias /var/www/mangapie/storage/app/images/;
-    }
-
-    location ^~ /previews {
-        internal;
-        alias /var/www/mangapie/storage/app/previews/;
+        alias /var/www/mangapie/storage/app/public/;
     }
 
     location ~ \.php$ {
