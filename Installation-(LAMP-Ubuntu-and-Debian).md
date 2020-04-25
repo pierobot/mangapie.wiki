@@ -25,26 +25,25 @@ sudo ln -s ../sites-available/mangapie.conf ../sites-enabled/mangapie.conf
 
 Edit mangapie.conf and configure to your desire. Here is an example. It's based off of [https://ssl-config.mozilla.org/](Mozilla's SSL config generator). Tweak to your server and openssl versions.
 ```apache2config
-
 <VirtualHost mangapie:80>
 	ServerName mangapie
-	DocumentRoot /home/pierobot/github/mangapie/public
+	DocumentRoot /var/www/mangapie/public
 	
-	RewriteEngine On
-	RewriteRule ^(.*)$ https://%{HTTP_HOST}$1 [R=301,L]
+    RewriteEngine On
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}$1 [R=301,L]
 </VirtualHost>
 
 <VirtualHost mangapie:443>
 	ServerName mangapie
 
-	DocumentRoot /home/pierobot/github/mangapie/public
+	DocumentRoot /var/www/mangapie/public
 
 	ErrorLog ${APACHE_LOG_DIR}/error.log
 	CustomLog ${APACHE_LOG_DIR}/access.log combined
 
 	Include conf-available/php7.3-fpm.conf
 
-	<Directory /home/pierobot/github/mangapie/public>
+	<Directory /var/www/mangapie/public>
 		Options +MultiViews
 		AllowOverride All
         	Require all granted
@@ -52,8 +51,8 @@ Edit mangapie.conf and configure to your desire. Here is an example. It's based 
 		XSendFile on
 	</Directory>
 
-	<Directory /home/pierobot/github/mangapie/public/public>
-		XSendFilePath /home/pierobot/github/mangapie/storage/app/public
+	<Directory /var/www/mangapie/public/public>
+		XSendFilePath /var/www/mangapie/storage/app/public
 	</Directory>
 
     SSLEngine on
