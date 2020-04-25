@@ -13,7 +13,7 @@ Enable mods that will be required
 Create the certificates for https. These will be self signed.
 ```
 openssl req -x509 -days 365 -newkey rsa:2048 -keyout mangapie-key.pem -out mangapie-cert.pem
-cp mangapie-{key,cert}.pem /etc/ssl/certs
+sudo cp mangapie-{key,cert}.pem /etc/ssl/certs
 ```
 
 Add a new config for mangapie and enable it
