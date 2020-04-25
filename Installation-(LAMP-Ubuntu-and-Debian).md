@@ -1,12 +1,10 @@
-### LEMP
-
-Follow the [LEMP guide](https://github.com/pierobot/mangapie/wiki/Installation-(LEMP-Ubuntu-and-Debian)), up until you reach the web server part. You will want to read the web server part on this page. Everything else will remain the same.
-
-**Afterwards, make sure your .env file has:**  
+Follow the [LEMP guide](https://github.com/pierobot/mangapie/wiki/Installation-(LEMP-Ubuntu-and-Debian)). Once you reach the ***Install mangapie*** section make sure your ``.env`` file has
 ```
 APP_WEB_SERVER=apache
 ```
 Run ``php artisan config:cache``
+
+Continue to follow the LEMP guide until you reach the ***web server*** section.
 
 ### Web server
 
