@@ -23,7 +23,7 @@ sudo touch mangapie.conf
 sudo ln -s ../sites-available/mangapie.conf ../sites-enabled/mangapie.conf
 ```
 
-Edit mangapie.conf and configure to your desire. Here is an example. It's based off of [https://ssl-config.mozilla.org/](Mozilla's SSL config generator). Tweak to your server and openssl versions.
+Edit mangapie.conf and configure to your desire. Here is an example. It's based off of [Mozilla's SSL config generator.](https://ssl-config.mozilla.org/). Tweak to your server and openssl versions.
 ```apache2config
 <VirtualHost mangapie:80>
 	ServerName mangapie
