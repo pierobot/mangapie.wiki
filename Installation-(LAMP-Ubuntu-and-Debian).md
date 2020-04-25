@@ -4,19 +4,19 @@ Follow the [https://github.com/pierobot/mangapie/wiki/Installation-(LEMP-Ubuntu-
 
 ### Web server
 
-Install apache and mod_xsendfile
+Install apache and mod_xsendfile  
 ``sudo apt install apache2 libapache2-mod-xsendfile``
 
-Enable mods that will be required
+Enable mods that will be required  
 ``sudo a2enmod headers proxy_fcgi rewrite socache_shmcb ssl xsendfile``
 
-Create the certificates for https. These will be self signed.
+Create the certificates for https. These will be self signed.  
 ```
 openssl req -x509 -days 365 -newkey rsa:2048 -keyout mangapie-key.pem -out mangapie-cert.pem
 sudo cp mangapie-{key,cert}.pem /etc/ssl/certs
 ```
 
-Add a new config for mangapie and enable it
+Add a new config for mangapie and enable it  
 ```
 cd /etc/apache2/sites-available
 sudo touch mangapie.conf
@@ -24,7 +24,7 @@ sudo ln -s ../sites-available/mangapie.conf ../sites-enabled/mangapie.conf
 ```
 
 Edit mangapie.conf and configure to your desire. Here is an example. It's based off of [Mozilla's SSL config generator.](https://ssl-config.mozilla.org/). Tweak to your server and openssl versions.
-**If you are using a version of PHP other than 7.3 then edit the ``Include conf-available/php7.3-fpm.conf`` line.**
+**If you are using a version of PHP other than 7.3 then edit the ``Include conf-available/php7.3-fpm.conf`` line.**  
 ```apache2config
 <VirtualHost mangapie:80>
 	ServerName mangapie
@@ -74,5 +74,5 @@ SSLUseStapling On
 SSLStaplingCache "shmcb:logs/ssl_stapling(32768)"
 ```
 
-Reload apache
+Reload apache  
 ``sudo systemctl restart apache2``
