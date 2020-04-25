@@ -56,8 +56,8 @@ Edit mangapie.conf and configure to your desire. Here is an example. It's based 
 	</Directory>
 
 	SSLEngine on
-	SSLCertificateFile /etc/ssl/certs/mangapie.pem
-	SSLCertificateKeyFile /etc/ssl/certs/mangapie.key
+	SSLCertificateFile /etc/ssl/certs/mangapie-cert.pem
+	SSLCertificateKeyFile /etc/ssl/certs/mangapie-key.pem
 	
 	Protocols h2 http/1.1
 
