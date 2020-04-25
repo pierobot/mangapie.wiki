@@ -24,6 +24,7 @@ sudo ln -s ../sites-available/mangapie.conf ../sites-enabled/mangapie.conf
 ```
 
 Edit mangapie.conf and configure to your desire. Here is an example. It's based off of [Mozilla's SSL config generator.](https://ssl-config.mozilla.org/). Tweak to your server and openssl versions.
+**If you are using a version of PHP other than 7.3 then edit the ``Include conf-available/php7.3-fpm.conf`` line.**
 ```apache2config
 <VirtualHost mangapie:80>
 	ServerName mangapie
@@ -63,6 +64,14 @@ Edit mangapie.conf and configure to your desire. Here is an example. It's based 
 
 	Header always set Strict-Transport-Security "max-age=63072000"
 </VirtualHost>
+
+SSLProtocol             all -SSLv3 -TLSv1 -TLSv1.1
+SSLCipherSuite          ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384
+SSLHonorCipherOrder     off
+SSLSessionTickets       off
+
+SSLUseStapling On
+SSLStaplingCache "shmcb:logs/ssl_stapling(32768)"
 ```
 
 Reload apache
