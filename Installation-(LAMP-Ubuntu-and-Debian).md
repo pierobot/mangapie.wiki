@@ -29,8 +29,8 @@ Edit mangapie.conf and configure to your desire. Here is an example. It's based 
 	ServerName mangapie
 	DocumentRoot /var/www/mangapie/public
 	
-    RewriteEngine On
-    RewriteRule ^(.*)$ https://%{HTTP_HOST}$1 [R=301,L]
+	RewriteEngine On
+	RewriteRule ^(.*)$ https://%{HTTP_HOST}$1 [R=301,L]
 </VirtualHost>
 
 <VirtualHost mangapie:443>
@@ -55,11 +55,11 @@ Edit mangapie.conf and configure to your desire. Here is an example. It's based 
 		XSendFilePath /var/www/mangapie/storage/app/public
 	</Directory>
 
-    SSLEngine on
+	SSLEngine on
 	SSLCertificateFile /etc/ssl/certs/mangapie.pem
 	SSLCertificateKeyFile /etc/ssl/certs/mangapie.key
 	
-    Protocols h2 http/1.1
+	Protocols h2 http/1.1
 
 	Header always set Strict-Transport-Security "max-age=63072000"
 </VirtualHost>
