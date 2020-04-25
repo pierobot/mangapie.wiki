@@ -61,20 +61,8 @@ Inside ``mangapie/conf``, create a file named ``httpd-app.conf`` and put the fol
     XSendFile on
 </Directory>
 
-<Directory "C:\Bitnami\wampstack/apps/mangapie/public/avatars">
-    XSendFilePath "C:\Bitnami\wampstack/apps/mangapie/storage/app/"
-</Directory>
-
-<Directory "C:\Bitnami\wampstack/apps/mangapie/public/covers">
-    XSendFilePath "C:\Bitnami\wampstack/apps/mangapie/storage/app/"
-</Directory>
-
-<Directory "C:\Bitnami\wampstack/apps/mangapie/public/images">
-    XSendFilePath "C:\Bitnami\wampstack/apps/mangapie/storage/app/"
-</Directory>
-
-<Directory "C:\Bitnami\wampstack/apps/mangapie/public/previews">
-    XSendFilePath "C:\Bitnami\wampstack/apps/mangapie/storage/app/"
+<Directory "C:\Bitnami\wampstack/apps/mangapie/public/public">
+    XSendFilePath "C:\Bitnami\wampstack/apps/mangapie/storage/app/public"
 </Directory>
 ```
 
