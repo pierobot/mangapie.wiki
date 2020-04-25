@@ -1,6 +1,6 @@
 ### LEMP
 
-Follow the [https://github.com/pierobot/mangapie/wiki/Installation-(LEMP-Ubuntu-and-Debian)](LEMP guide), up until you reach the web server part. You will want to read the web server part on this page. Everything else will remain the same.
+Follow the [LEMP guide](https://github.com/pierobot/mangapie/wiki/Installation-(LEMP-Ubuntu-and-Debian)), up until you reach the web server part. You will want to read the web server part on this page. Everything else will remain the same.
 
 ### Web server
 
