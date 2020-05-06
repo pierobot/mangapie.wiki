@@ -13,9 +13,10 @@ This requires the installation of dev dependencies. Simply run
 ```
 composer install
 ```
-Once you are done debugging, set ``APP_DEBUG`` to ``false`` and optionally remove the dev dependencies.
+Once you are done debugging, set ``APP_DEBUG`` to ``false``, cache the config, and optionally remove the dev dependencies.
 ```
 composer install --no-dev
+php artisan config:cache
 ```
 
 ## Syntax error or access violation: 1071 Specified key was too long; max key length is 767 bytes
