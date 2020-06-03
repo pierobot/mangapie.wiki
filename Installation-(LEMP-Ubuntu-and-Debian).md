@@ -124,6 +124,12 @@ Additionally, make sure to set APP_DEBUG to false.
 cp .env.example .env
 ```
 Open the .env file with your favorite editor and change ``CACHE_DRIVER`` to ``redis``.
+
+If you want to get email notifications whenever a new archive is added, then
+set ``APP_MAIL_NOTIFICATIONS`` to ``true``.
+
+Set ``APP_WEB_SERVER`` to your origin server. In this guide's case, it should be ``nginx``.
+
 Finally, install the packages.
 ```
 composer install --no-dev
