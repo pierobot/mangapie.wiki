@@ -106,19 +106,27 @@ sudo systemctl restart php7.3-fpm
 
 ### MySQL
 
-Install MySQL or MariaDB server.
+Install MySQL or MariaDB server. I recommend mariadb.
 ```
-sudo apt-get install mysql-server # mariadb-server
-mysql_secure_installation # helper to improve security for both mysql and mariadb
+sudo apt-get install mariadb-server
 ```
+or  
+```
+sudo apt-get install mysql-server
+```
+Lastly, run the helper to improve security for both mysql and mariadb
+```
+mysql_secure_installation
+```
+
 Create a user and database
 ```
-mysql -u root -p
-create database mangapie;
-create user 'mangapie'@'localhost' identified by 'password';
-grant all privileges on mangapie.* to 'mangapie'@'localhost';
-flush privileges;
-quit
+sudo mysql
+```
+To change the user, replace ``mangapie`` with what you want.  
+To change the password, replace ``password`` with what you want.
+```
+create database mangapie; create user 'mangapie'@'localhost' identified by 'password'; grant all privileges on mangapie.* to 'mangapie'@'localhost'; flush privileges; quit
 ```
 
 # Install mangapie
