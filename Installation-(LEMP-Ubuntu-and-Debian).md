@@ -38,10 +38,11 @@ If you will be running tests with phpunit, then you will also need ``php7.3-xdeb
             ```
     Install required packages to build php modules:
     ```bash
-    sudo apt install build-essentials php7.3-dev
+    sudo apt install build-essential php7.3-dev
     ```
     Configure, build, and install php-rar
     ```bash
+    cd ./php-rar
     phpize
     ./configure
     make
@@ -81,12 +82,20 @@ ln -s /etc/php/7.3/mods-available/inotify.ini /etc/php/7.3/cli/conf.d/20-inotify
 ### php-gd or php-imagick
 
 You can choose to install either one. I recommend gd.
-``sudo apt-get install php7.3-gd`` or ``sudo apt-get install php7.3-imagick``
+```
+sudo apt-get install php7.3-gd
+```
+or  
+```
+sudo apt-get install php7.3-imagick
+```
 
 ### redis-server
 
 Install redis-server.
-``sudo apt install redis-server``
+```
+sudo apt install redis-server
+```
 
 ### Restart php-fpm
 ```
@@ -237,9 +246,13 @@ php artisan config:cache
 ```
 
 If you chose to install ``php-imagick`` then change the following line in ``config/image.php``
-``'driver' => 'gd'``
+```
+'driver' => 'gd'
+```
 to
-``'driver' => 'imagick'``
+```
+'driver' => 'imagick'
+```
 
 ### Auto-updating your libraries
 
@@ -259,7 +272,9 @@ fs.inotify.max_user_watches=65536
 You probably don't need that many watches but I doubt the kernel allocates all that at once anyways :man_shrugging:
 
 Finally, apply the new config.
-``sudo sysctl -p``
+```
+sudo sysctl -p
+```
 
 #### Scheduled scans
 
