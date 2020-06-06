@@ -126,7 +126,7 @@ sudo mysql
 To change the user, replace ``mangapie`` with what you want.  
 To change the password, replace ``password`` with what you want.
 ```
-create database mangapie; create user 'mangapie'@'localhost' identified by 'password'; grant all privileges on mangapie.* to 'mangapie'@'localhost'; flush privileges; quit
+create database mangapie; create user 'mangapie'@'localhost' identified by 'password'; grant all privileges on mangapie.* to 'mangapie'@'localhost'; flush privileges; quit;
 ```
 
 # Install mangapie
