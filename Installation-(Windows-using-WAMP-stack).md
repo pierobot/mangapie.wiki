@@ -166,7 +166,7 @@ php artisan config:cache
 Mangapie requires you to have a queue worker running or some features may not work.
 ```cmd
 cd C:/Bitnami/wampstack/apps/mangapie
-php artisan queue:work --timeout=0
+php artisan queue:work --timeout=0 --tries=1
 ```
 
 Restart your Apache web server using the WAMP Stack Manager Tool.
